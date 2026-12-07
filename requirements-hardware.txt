@@ -1,0 +1,4 @@
+# Only for scripts/hardware/run_hardware.py with --local braket_local, --smoke-test or --submit.
+# Requires AWS credentials.
+-r requirements.txt
+qiskit-braket-provider==0.30.0

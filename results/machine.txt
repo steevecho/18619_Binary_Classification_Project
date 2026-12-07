@@ -1,0 +1,11 @@
+date: 2026-11-26T17:47:44
+os: macOS-26.6.2-arm64-arm-64bit-Mach-O
+cpu: arm
+cpu_count: 18
+python: 3.13.9
+numpy: 2.3.5
+scikit-learn: 1.7.2
+ram_gb: 25.8
+qiskit: 2.6.1
+qiskit_machine_learning: 0.9.1
+qiskit_aer: 0.18.2
