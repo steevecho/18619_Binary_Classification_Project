@@ -2,6 +2,36 @@
 
 Code and results for the 18-619 final project (Fall 2026)
 
+**Team:** Steve Cho, Kushal Agrawal, Shunzhe Yang, Prateek Tandon, and Collin Shen
+
+This repository is the cleaned submission snapshot. The full development history (commits by each team member) is at <https://github.com/kagrawal6/Quantum-Kernels-vs.-Classical-Kernels-for-Binary-Classification>.
+
+## Results
+
+Details are in our final report (submitted separately). All numbers are test F1, mean ± std over 5 seeds, at 4 features and 100 training points unless stated.
+
+- **Accuracy:** the quantum kernel SVM (QSVM) ties the classical models but does not beat the best one: 0.934 vs. 0.919–0.939 on Breast Cancer and 0.866 vs. 0.857–0.870 on MNIST 3 vs 5 (`results/baseline.csv`).
+- **Bandwidth:** at λ = 1 the kernel concentrates (mean off-diagonal value ≈ 0.08) and F1 drops to ≈ 0.5. The default λ = 0.05 was chosen on a validation split, not the test set.
+- **Entanglement:** the Z map (no entangling gates, classically computable) scores within one standard deviation of the ZZ map; more repetitions or full entanglement do not help.
+- **Shots:** at 1,024 shots per kernel entry F1 falls to 0.846 / 0.797; it approaches the exact kernel only around 10^5 shots.
+- **Cost and hardware:** the simulated kernel is 2–3 orders of magnitude slower than classical kernels, and a 100 + 100 point run would cost about $11,000 on Amazon Braket at 1,024 shots. Our ~$31 run on Rigetti Cepheus-1-108Q tracked the exact kernel (correlation 0.98) with about four times the error expected from shot noise.
+
+## Report figures and their sources
+
+| Report | File | Made by | Data |
+|---|---|---|---|
+| Fig. 1 | `figures/qsvm_circuit.png` | diagram, no script | – |
+| Fig. 2 | `figures/qsvm_bandwidth.png` | `scripts/plots/plot_qsvm_results.py` | `results/params.csv` |
+| Fig. 3 | `figures/qsvm_circuit_design.png` | `scripts/plots/plot_qsvm_results.py` | `results/params.csv` |
+| Fig. 4 | `figures/qsvm_shots.png` | `scripts/plots/plot_qsvm_results.py` | `results/shots.csv` |
+| Fig. 5 | `figures/compare_features.png`, `figures/compare_train_size.png` | `scripts/plots/plot_classical_results.py` | `results/features.csv`, `results/train_size.csv` |
+| Fig. 6 | `figures/compare_decision_boundaries.png` | `scripts/plots/plot_classical_results.py` | refits the models on 2 PCA features |
+| Fig. 7 | `figures/timing.png`, `figures/qsvm_hardware_cost.png` | `scripts/plots/plot_qsvm_results.py` | `results/train_size.csv`, `results/features.csv`; prices in `configs/default.yaml` |
+| Fig. 8 | `results/hardware/Cepheus-1-108Q_.../kernel_vs_exact.png` | `scripts/hardware/run_hardware.py --from-saved` | `results/hardware/Cepheus-1-108Q_.../` |
+| Table I | – | – | `configs/default.yaml` |
+| Table II | – | `scripts/experiments/summarize.py` | `results/baseline.csv` |
+| RBF γ and training-size text (Sec. VI-B) | `figures/classical_gamma.png`, `figures/classical_learning_curves.png` | `scripts/plots/plot_classical_results.py` | `results/params.csv`, `results/train_size.csv` |
+
 ## Structure
 
 ```
@@ -43,6 +73,8 @@ python scripts/plots/plot_classical_results.py
 python scripts/plots/plot_datasets.py
 python scripts/hardware/run_hardware.py --from-saved    # hardware plot and summary
 ```
+
+These overwrite the committed files in `figures/` and `results/hardware/` (the contents match up to floating-point rounding). Running any sweep also rewrites `results/machine.txt`. Use `--out <file>` for test runs; `git checkout -- figures results` restores the committed versions.
 
 ## Rerun the experiments
 
