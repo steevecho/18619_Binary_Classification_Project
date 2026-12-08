@@ -4,8 +4,6 @@ Code and results for the 18-619 final project (Fall 2026)
 
 **Team:** Steve Cho, Kushal Agrawal, Shunzhe Yang, Prateek Tandon, and Collin Shen
 
-This repository is the cleaned submission snapshot. The full development history (commits by each team member) is at <https://github.com/kagrawal6/Quantum-Kernels-vs.-Classical-Kernels-for-Binary-Classification>.
-
 ## Results
 
 Details are in our final report (submitted separately). All numbers are test F1, mean ± std over 5 seeds, at 4 features and 100 training points unless stated.
